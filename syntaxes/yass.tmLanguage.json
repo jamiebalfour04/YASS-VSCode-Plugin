@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "YASS Programming Language",
+  "scopeName": "source.yass",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#annotations" },
+    { "include": "#directives" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#functions" },
+    { "include": "#variables" },
+    { "include": "#strings" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.yass", "match": "//.*$" },
+        { "name": "comment.block.yass", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "annotations": {
+      "name": "comment.line.annotation.yass",
+      "match": "(?:@(?:zpe|doc|author|date|directive|compile|requires|router|request|get|post|put|patch|delete|head|options|any)|#breakpoint#)(?:\\s+[^\\n]*)?"
+    },
+    "directives": {
+      "name": "keyword.control.directive.yass",
+      "match": "#[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.yass",
+          "match": "\\b(?:print|enumerator|enum|module|component|if|else|elseif|for|while|loop|do|until|match|function|async|await|structure|define|declare|var|let|each|when|is|switch|case|end|default|class|new|as|in|to|and|or|assert|then|not|return|import|include|includes|try|catch|public|private|protected|break|continue|inherits|super|be|by|static|record|create|global|cast|count|is_set|unset|empty|online|namespace|label|goto|type|typeof|test|from|where|select|of|div)\\b"
+        },
+        {
+          "name": "constant.language.yass",
+          "match": "\\b(?:true|false|null|undefined|empty|this)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.yass",
+          "match": "\\b(?:equal|nequal|xor|implies|iff|nor)\\b"
+        }
+      ]
+    },
+    "types": {
+      "name": "storage.type.yass",
+      "match": "\\b(?:string|number|boolean|object|record|list|map|fn|mixed)\\b"
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.yass",
+          "match": "\\b(?:run_script|run_command|exit|shell|run_process|pipe|std_new_line|throw_error|write_log|handle_of|copy_of|permission_level_of|list_local_variables|list_structures|list_parameters|list_global_variables|create_variable|is_function|get_call_stack|do_nothing|run_in|run_at|list_object_properties|get_object_property|get_nanoseconds|time|wait|get_unique_id|function_exists|sprintf|std_err|std_out|input|std_in|input_restricted|auto_input|write|render|get_password_input|print_warning|get_yes_no|beep|absolute_value|max_integer|max_real|infinity|square_root|cube_root|log|factorial|is_prime_number|sign|floor|ceiling|round|significant_figures|remove_exponent|to_binary|to_octal|to_hexadecimal|to_denary|evaluate|sine|cosine|tangent|range|counter|greater_than_all|greater_than_any|less_than_all|less_than_any|equals_any|all_true|all_false|any_true|any_false|in_range|xor|implies|iif|nor|sha1|sha256|md5|password_hash|password_verify|x509_pem_fingerprint|integer_to_character|character_to_integer|string_get_character_at|string_get_length|string_count_occurrences|string_contains|string_split|string_split_lines|string_splice|string_divide|string_find_occurrences|string_get_substring|string_to_lowercase|string_to_uppercase|string_replace|string_starts_with|string_ends_with|string_cut|string_trim|string_trim_start|string_trim_end|string_matches|string_to_date|string_text_compare|format_string|get_resource|get_resource_path|file_get_contents|file_put_contents|create_temporary_file|array_to_list|list_get_data_type|list_to_array|list_add_element|list_remove_element|list_remove_all|list_get_at_index|list_get_or_default|list_get_or_exit|list_get_or_error|list_get_at_random_index|list_shuffle|list_compress|list_pop|list_dequeue|list_get_length|list_contains|list_contains_all|list_get_index_of|list_count_occurrences|list_count_if|list_find_duplicates|list_insert_at_index|list_set_at_index|list_reverse|list_sort|list_swap_elements|list_join|list_slice|list_is_a_set|list_populate|list_auto_populate|list_process|list_combine|list_compose|set_from_list|set_intersection|set_union|set_difference|set_cartesian_product|list_to_map|map_get|map_get_or_default|map_get_or_exit|map_get_or_error|map_remove|map_put|map_contains|map_get_keys|map_flip|base64_encode|base64_decode|ics_encode|css_decode|css_encode|csv_decode|csv_encode|html_decode|ini_decode|toml_decode|jbml_decode|json_decode|json_encode|xml_decode|yaml_decode)\\b"
+        },
+        {
+          "name": "entity.name.function.yass",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        { "name": "variable.language.yass", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.yass",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.yass", "match": "\\\\." }
+      ]
+    }
+  }
+}

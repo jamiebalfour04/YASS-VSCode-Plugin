@@ -1,0 +1,64 @@
+{
+  "name": "yass",
+  "displayName": "ZPE/YASS",
+  "publisher": "jamiebalfour",
+  "description": "ZPE/YASS",
+  "version": "1.14.12",
+  "icon": "images/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:yass",
+    "onCommand:yass.runFile"
+  ],
+  "engines": {
+    "vscode": "^1.73.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "yass.runFile",
+        "title": "YASS: Run File",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "yass.runFile",
+          "when": "editorLangId == yass",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "yass.runFile",
+        "key": "f6",
+        "when": "editorLangId == yass"
+      }
+    ],
+    "languages": [
+      {
+        "id": "yass",
+        "aliases": [
+          "ZPE/YASS",
+          "yass"
+        ],
+        "extensions": [
+          ".yas"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "yass",
+        "scopeName": "source.yass",
+        "path": "./syntaxes/yass.tmLanguage.json"
+      }
+    ]
+  }
+}
