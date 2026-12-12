@@ -1,5 +1,18 @@
-# YASS for Visual Studio Code
+# YASS VS Code Extension
 
-Syntax highlighting support for the YASS programming language.
+The official YASS extension for Visual Studio Code.
 
-Supports `.yas` files, YASS keywords, types, directives, comments, strings, variables, and built-in functions.
+## Installation
+
+1. Download the `.vsix` file.
+2. Open the Extensions view in VS Code.
+3. Drag the `.vsix` file into the Extensions view.
+
+Alternatively, open the Extensions view, select `...`, choose **Install from VSIX...**, and select the downloaded file.
+
+## Building
+
+To create a fresh package, run:
+
+```bash
+npx @vscode/vsce package
